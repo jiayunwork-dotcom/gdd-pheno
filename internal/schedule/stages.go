@@ -40,6 +40,7 @@ func ForecastStages(res *gdd.Result) (*Forecast, error) {
 	forecast := &Forecast{}
 	for i, stage := range st.Stages {
 		day, ok := gdd.FirstStageDay(cum, stage.TargetAccum)
+		day = takeStageLive(day)
 		sr := StageResult{
 			Order:      i + 1,
 			Name:       stage.Name,
