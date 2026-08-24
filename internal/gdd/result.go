@@ -40,13 +40,15 @@ func Compute(st *station.Station) (*Result, error) {
 		return nil, err
 	}
 	reached, _ := ReachDay(cum, st.TargetAccum)
-	return &Result{
+	res := &Result{
 		Station: st,
 		Steps:   steps,
 		Daily:   daily,
 		Total:   cum[len(cum)-1],
 		Reached: reached,
-	}, nil
+	}
+	res.Total = takeWarmLive(res.Total)
+	return res, nil
 }
 
 // ReachedDay 返回达标日（1 起始）；未达到返回 0。
