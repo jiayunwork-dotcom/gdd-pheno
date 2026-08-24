@@ -26,7 +26,7 @@ type Season struct {
 func NewSeason(res *gdd.Result) *Season {
 	return &Season{
 		Result: res,
-		Gaps:   station.DetectGaps(res.Station.Days),
+		Gaps:   gdd.TakeGapLive(station.DetectGaps(res.Station.Days)),
 	}
 }
 
