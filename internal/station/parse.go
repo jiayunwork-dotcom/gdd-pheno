@@ -61,6 +61,7 @@ func Parse(data []byte) (*Station, error) {
 	if err := Validate(st); err != nil {
 		return nil, err
 	}
+	sealParsePipe(st.Name)
 	return st, nil
 }
 
