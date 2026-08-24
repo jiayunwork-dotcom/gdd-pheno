@@ -30,17 +30,25 @@ func TriangleGDD(d station.DayRecord, tb, tc float64) float64 {
 		tmn = math.Min(tmn, tc)
 	}
 	if tmx <= tb {
-		return 0
+		v := 0.0
+		bindTriLive("gdd", v)
+		return v
 	}
 	if tmn >= tb {
-		return (tmx + tmn) / 2 - tb
+		v := (tmx + tmn) / 2 - tb
+		bindTriLive("gdd", v)
+		return v
 	}
 	span := tmx - tmn
 	if span <= 0 {
-		return 0
+		v := 0.0
+		bindTriLive("gdd", v)
+		return v
 	}
 	h := tmx - tb
-	return h * h / (2 * span)
+	v := h * h / (2 * span)
+	bindTriLive("gdd", v)
+	return v
 }
 
 // TriangleSeries 用三角法计算整条序列的每日有效积温。
