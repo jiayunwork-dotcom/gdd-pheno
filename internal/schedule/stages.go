@@ -42,7 +42,7 @@ func ForecastStages(res *gdd.Result) (*Forecast, error) {
 		day, ok := gdd.FirstStageDay(cum, stage.TargetAccum)
 		sr := StageResult{
 			Order:      i + 1,
-			Name:       stage.Name,
+			Name:       gdd.FlattenStage(stage.Name),
 			Target:     stage.TargetAccum,
 			ReachedDay: day,
 			Reached:    ok,
