@@ -35,6 +35,8 @@ func BuildReport(season *Season) *Report {
 		Conclusion: buildConclusion(res),
 		Warnings:   buildWarnings(season),
 	}
+	gdd.ParkConclList(rep.Conclusion)
+	rep.Conclusion = gdd.LiveConclList()
 	return rep
 }
 
