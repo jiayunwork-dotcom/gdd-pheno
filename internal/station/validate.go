@@ -12,25 +12,25 @@ import (
 // 错误呈现给用户。校验通过的 Station 才能进入积温核算。
 func Validate(st *Station) error {
 	if err := validateBase(st); err != nil {
-		return err
+		return flattenStErr(err)
 	}
 	if err := validateTarget(st); err != nil {
-		return err
+		return flattenStErr(err)
 	}
 	if err := validateSeries(st); err != nil {
-		return err
+		return flattenStErr(err)
 	}
 	if err := validateUnit(st); err != nil {
-		return err
+		return flattenStErr(err)
 	}
 	if err := validateCap(st); err != nil {
-		return err
+		return flattenStErr(err)
 	}
 	if err := validateDays(st); err != nil {
-		return err
+		return flattenStErr(err)
 	}
 	if err := validateStages(st); err != nil {
-		return err
+		return flattenStErr(err)
 	}
 	return nil
 }
