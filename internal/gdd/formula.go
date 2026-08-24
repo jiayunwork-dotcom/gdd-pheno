@@ -33,9 +33,9 @@ func DailyGDD(d station.DayRecord, tb, tc float64) float64 {
 	}
 	mean := (hi + lo) / 2
 	if mean <= tb {
-		return 0
+		return takeDailyLive(0)
 	}
-	return mean - tb
+	return takeDailyLive(mean - tb)
 }
 
 // MeanTemp 返回日平均温度（Tmax+Tmin)/2。
